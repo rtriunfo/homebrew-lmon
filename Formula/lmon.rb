@@ -1,8 +1,8 @@
 class Lmon < Formula
   desc "Phone-friendly terminal system monitor for Linux"
   homepage "https://github.com/rtriunfo/lmon"
-  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "0eb2ff28f1c7e03e69828c26ae07ed545077046f78677c548ca66c8e6236d454"
+  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "2a45850b9a104200014943fb54d24f359ee429b6f6951b5beb40e71e79c4ca70"
   license "MIT"
 
   depends_on :linux
