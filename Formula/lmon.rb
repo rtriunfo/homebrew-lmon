@@ -1,8 +1,8 @@
 class Lmon < Formula
   desc "Phone-friendly terminal system monitor for Linux"
   homepage "https://github.com/rtriunfo/lmon"
-  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "2a45850b9a104200014943fb54d24f359ee429b6f6951b5beb40e71e79c4ca70"
+  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "4fef88a460f51d47b96ab28c0ce10ec19d79d7ac0ca237e470f774baf2fbdf54"
   license "MIT"
 
   depends_on :linux
@@ -11,12 +11,13 @@ class Lmon < Formula
   def install
     python3 = formula_opt_bin("python@3.15")/"python3.15"
     system python3, "build.py", "lmon", "brew"
-    # lmon is a zipapp: swap its "#!/usr/bin/env python3" line for brew's Python,
-    # editing bytes because the rest of the file is a zip archive.
-    data = File.binread("lmon")
-    odie "lmon: unexpected shebang" unless data.start_with?("#!/usr/bin/env python3\n")
-    File.binwrite("lmon", "#!#{python3}\n" + data.byteslice(23..))
-    bin.install "lmon"
+    # lmon is a zipapp; keep it untouched and run it with brew's Python.
+    libexec.install "lmon"
+    (bin/"lmon").write <<~SH
+      #!/bin/sh
+      exec "#{python3}" "#{libexec}/lmon" "$@"
+    SH
+    chmod 0755, bin/"lmon"
   end
 
   test do
