@@ -1,14 +1,9 @@
 class Lmon < Formula
   desc "Phone-friendly terminal system monitor for Linux"
   homepage "https://github.com/rtriunfo/lmon"
-  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "4fef88a460f51d47b96ab28c0ce10ec19d79d7ac0ca237e470f774baf2fbdf54"
+  url "https://github.com/rtriunfo/lmon/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "3ca7af2d31f33ccd2517d5a854d5568ab7f61fbef410707cf0f23f81da540416"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/rtriunfo/homebrew-lmon/releases/download/lmon-1.3.1"
-    sha256 cellar: :any_skip_relocation, all: "0b26d35e0951f231dff46e20d3f9d16af0f837865f6a0ebbc1fd2e77edc8b4d5"
-  end
 
   depends_on :linux
   depends_on "python@3.15"
