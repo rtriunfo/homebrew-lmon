@@ -5,6 +5,11 @@ class Lmon < Formula
   sha256 "34bd881bf3ecc3ccb43567e38672ca6f096bcd9d0a2f91d5a549d248940e43c8"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/rtriunfo/homebrew-lmon/releases/download/lmon-1.7.0"
+    sha256 cellar: :any_skip_relocation, all: "638df6fe86c87faeb5f2cebd2be94b25e891d5421ecd3f556da3a990208fa3f5"
+  end
+
   depends_on :linux
   depends_on "python@3.15"
 
